@@ -1,0 +1,291 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #f7f5f0;
+  --foreground: #252824;
+  --card: #ffffff;
+  --card-foreground: #252824;
+  --popover: #ffffff;
+  --popover-foreground: #252824;
+  --primary: #426b56;
+  --primary-foreground: #f7f5f0;
+  --secondary: #ece8df;
+  --secondary-foreground: #252824;
+  --muted: #ece8df;
+  --muted-foreground: #5d635c;
+  --accent: #e7eee8;
+  --accent-foreground: #2f4f3f;
+  --terracotta: #9a5640;
+  --terracotta-soft: #b96f52;
+  --destructive: #b3412f;
+  --border: #d9d4c8;
+  --input: #d9d4c8;
+  --ring: #426b56;
+  --radius: 0.75rem;
+  /* backdrop behind the portrait cut-out; chosen per palette for contrast with a dark suit */
+  --portrait-bg: #426b56;
+}
+
+/* ---------- Alternative light palettes (default above = "Warm Editorial") ---------- */
+:root[data-palette="navy"]:not(.dark) {
+  --background: #f5f6f9;
+  --foreground: #1b2230;
+  --card: #ffffff;
+  --card-foreground: #1b2230;
+  --popover: #ffffff;
+  --popover-foreground: #1b2230;
+  --primary: #1f3a63;
+  --primary-foreground: #f5f6f9;
+  --secondary: #e9edf3;
+  --secondary-foreground: #1b2230;
+  --muted: #e9edf3;
+  --muted-foreground: #545e70;
+  --accent: #e5ebf4;
+  --accent-foreground: #1b335a;
+  --terracotta: #8a6424;
+  --terracotta-soft: #b08a4a;
+  --border: #d6dce6;
+  --input: #d6dce6;
+  --ring: #1f3a63;
+  --portrait-bg: #b9c3d3;
+}
+
+:root[data-palette="burgundy"]:not(.dark) {
+  --background: #faf7f5;
+  --foreground: #2a2224;
+  --card: #ffffff;
+  --card-foreground: #2a2224;
+  --popover: #ffffff;
+  --popover-foreground: #2a2224;
+  --primary: #7a2836;
+  --primary-foreground: #faf7f5;
+  --secondary: #f1eae6;
+  --secondary-foreground: #2a2224;
+  --muted: #f1eae6;
+  --muted-foreground: #65595b;
+  --accent: #f3e6e8;
+  --accent-foreground: #5e1f2a;
+  --terracotta: #8a5a2b;
+  --terracotta-soft: #b07c48;
+  --border: #e4dad5;
+  --input: #e4dad5;
+  --ring: #7a2836;
+  --portrait-bg: #d9c3c3;
+}
+
+:root[data-palette="teal"]:not(.dark) {
+  --background: #f3f7f7;
+  --foreground: #1d292b;
+  --card: #ffffff;
+  --card-foreground: #1d292b;
+  --popover: #ffffff;
+  --popover-foreground: #1d292b;
+  --primary: #1b5e66;
+  --primary-foreground: #f3f7f7;
+  --secondary: #e3ecec;
+  --secondary-foreground: #1d292b;
+  --muted: #e3ecec;
+  --muted-foreground: #526366;
+  --accent: #e0eded;
+  --accent-foreground: #154a50;
+  --terracotta: #a4512f;
+  --terracotta-soft: #c4704c;
+  --border: #d3dfdf;
+  --input: #d3dfdf;
+  --ring: #1b5e66;
+  --portrait-bg: #3f8088;
+}
+
+:root[data-palette="graphite"]:not(.dark) {
+  --background: #f6f6f4;
+  --foreground: #1c1c1c;
+  --card: #ffffff;
+  --card-foreground: #1c1c1c;
+  --popover: #ffffff;
+  --popover-foreground: #1c1c1c;
+  --primary: #2b2b2b;
+  --primary-foreground: #f6f6f4;
+  --secondary: #ebeae6;
+  --secondary-foreground: #1c1c1c;
+  --muted: #ebeae6;
+  --muted-foreground: #5b5b58;
+  --accent: #ebeae5;
+  --accent-foreground: #2b2b2b;
+  --terracotta: #86672f;
+  --terracotta-soft: #b39556;
+  --border: #dddcd6;
+  --input: #dddcd6;
+  --ring: #2b2b2b;
+  --portrait-bg: #c9bfa8;
+}
+
+.dark {
+  --background: #171a18;
+  --foreground: #eeeae2;
+  --card: #1f2320;
+  --card-foreground: #eeeae2;
+  --popover: #1f2320;
+  --popover-foreground: #eeeae2;
+  --primary: #9ac2a5;
+  --primary-foreground: #142019;
+  --secondary: #262b27;
+  --secondary-foreground: #eeeae2;
+  --muted: #262b27;
+  --muted-foreground: #a9aea6;
+  --accent: #24302a;
+  --accent-foreground: #cfe3d4;
+  --terracotta: #dca184;
+  --terracotta-soft: #d59a7d;
+  --destructive: #e07a66;
+  --border: #333933;
+  --input: #333933;
+  --ring: #9ac2a5;
+  --portrait-bg: #55705e;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-terracotta: var(--terracotta);
+  --color-terracotta-soft: var(--terracotta-soft);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-balance;
+    text-align: left;
+    letter-spacing: -0.02em;
+  }
+
+  /* Justified body copy across the site, with hyphenation to avoid wide word gaps.
+     Only from tablet width up: on phones, justified lines open up large gaps. */
+  p,
+  li,
+  blockquote,
+  figcaption {
+    text-wrap: pretty;
+  }
+  @media (min-width: 640px) {
+    p,
+    li,
+    blockquote,
+    figcaption {
+      text-align: justify;
+      text-justify: inter-word;
+      hyphens: auto;
+      -webkit-hyphens: auto;
+    }
+  }
+  /* Narrow columns (cards, side panels) read better ragged-right than justified */
+  .copy-left :is(p, li, blockquote, dd, span) {
+    text-align: left;
+    hyphens: manual;
+    -webkit-hyphens: manual;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 25%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+/* Arch behind the portrait cut-out: palette-aware, with a soft light falloff from the top */
+.portrait-arch {
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--portrait-bg) 84%, white) 0%,
+    var(--portrait-bg) 72%
+  );
+}
+.dark .portrait-arch {
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--portrait-bg) 88%, white) 0%,
+    var(--portrait-bg) 55%,
+    color-mix(in oklab, var(--portrait-bg) 80%, black) 100%
+  );
+}
+
+/* Team LOOM: threads that draw themselves in, and a faint cross-woven texture */
+.thread-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: thread-draw 2.4s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+@keyframes thread-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.weave-texture {
+  background-image:
+    repeating-linear-gradient(45deg, color-mix(in oklab, var(--primary) 9%, transparent) 0 1px, transparent 1px 13px),
+    repeating-linear-gradient(-45deg, color-mix(in oklab, var(--terracotta) 8%, transparent) 0 1px, transparent 1px 13px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+    color: #000;
+  }
+}
